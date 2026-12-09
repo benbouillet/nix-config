@@ -19,7 +19,6 @@
     bitwarden-desktop
     evince
     # rustdesk
-    zathura
   ];
 
   home.pointerCursor.enable = true;
@@ -51,6 +50,12 @@
     };
     fastfetch = {
       enable = true;
+    };
+    zathura = {
+      enable = true;
+      extraConfig = ''
+        set selection-clipboard clipboard
+      '';
     };
   };
 
