@@ -160,10 +160,6 @@
             inputs.impermanence.nixosModules.impermanence
           ];
         };
-        "tarkin" = mkHost {
-          host = "tarkin";
-          extraModules = [ inputs.sops-nix.nixosModules.sops ];
-        };
         "kylo" = nixos-raspberrypi.lib.nixosSystem {
           system = "aarch64-linux";
           specialArgs = {

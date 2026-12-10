@@ -39,9 +39,6 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/^infra\\/tarkin\\/.*\\.tf$/"
-      ],
       "matchStrings": [
         "values\\s*=\\s*\\[\"nixos/(?<currentValue>\\d+\\.\\d+)\\*\"\\]"
       ],

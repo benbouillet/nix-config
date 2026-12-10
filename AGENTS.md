@@ -149,15 +149,13 @@ Access in any module via the `globals` argument:
 ### Routing (`.sops.yaml`)
 
 Server secrets are encrypted with the server's Age key plus `obiwan`'s key. Obiwan's
-own file is encrypted only for Obiwan, while Tarkin's file follows the same
-two-recipient routing but obtains its runtime Age identity from AWS Secrets
+own file is encrypted only for Obiwan.
 Manager at boot rather than persistent host storage:
 
 ```
 secrets/chewie.yaml → encrypt: chewie, obiwan
 secrets/yoda.yaml   → encrypt: yoda, obiwan
 secrets/leia.yaml   → encrypt: leia, obiwan
-secrets/tarkin.yaml  → encrypt: tarkin, obiwan
 ```
 
 ### Age key storage
@@ -237,7 +235,7 @@ hdd/data/immich      → /srv/data/immich
 
 ## Networking & Firewall
 
-- Obiwan and the homelab servers currently use **Tailscale** for private networking; Tailscale is planned for deprecation but remains in use. Tarkin does not use Tailscale.
+- Obiwan and the homelab servers currently use **Tailscale** for private networking; Tailscale is planned for deprecation but remains in use.
 - Homelab servers use **nftables** firewall: default deny, `tailscale0` trusted + SSH port allowed
 - Tailscale forces nftables mode via `TS_DEBUG_FIREWALL_MODE=nftables` env var (avoids iptables-compat)
 - Wired interfaces use systemd-networkd DHCP (`en*`, `eth*`)

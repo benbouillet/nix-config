@@ -23,7 +23,6 @@ in
     ./hardware-configuration.nix
     ./networking.nix
     ./ssh.nix
-    ./infra.nix
     ../../modules/nixos/common.nix
     ../../modules/nixos/agentic.nix
     ../../modules/nixos/desktop.nix
