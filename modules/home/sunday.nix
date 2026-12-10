@@ -135,7 +135,7 @@ in
         dbeaver-bin
 
         # DB
-        jetbrains.datagrip
+        datagrip
         postgresql
 
         # QR on bill
