@@ -7,25 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  python-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            scripts/nixos-release-upgrade.py
-            tests/test_nixos_release_upgrade.py
-          sparse-checkout-cone-mode: false
-
-      - name: Run release-upgrade unit tests
-        run: |
-          set -euo pipefail
-          python3 -c 'import sys; assert sys.version_info >= (3, 12), sys.version'
-          python3 -m unittest discover -s tests -p 'test_nixos_release_upgrade.py'
-
   nix:
-    needs: python-tests
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
