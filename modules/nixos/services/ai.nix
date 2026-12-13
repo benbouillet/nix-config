@@ -13,6 +13,14 @@ let
       url = "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf";
       hash = "sha256-73KMjgwzf9EGe5R68Abjip7yQZ5W/s7U/Sm0vwY24ww=";
     };
+    "qwen38-27b-basalt" = pkgs.fetchurl {
+      url = "https://huggingface.co/jesdga/Qwen3.8-27B-Basalt/resolve/2b4051a94750193c174963a80151c6cec9ccd90c/Qwen3.8-27B-QUASAR-NVFP4.basalt";
+      hash = "sha256-XsiecbS9Rhpav2B4JdPNmedNJHa4ugh/1pDwmgZ5Gbo=";
+    };
+    "qwen4-35b-a3b-basalt" = pkgs.fetchurl {
+      url = "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/resolve/fde27ca96fb02865c677d689a453ae23e826ddfb/Qwen4-35B-A3B-NVFP4.basalt";
+      hash = "sha256-CbyTGxp7jiVE/MK52MVn9y53j9S0y60NfCH3p049B8A=";
+    };
   };
 
   chatTemplateFile = pkgs.fetchurl {
@@ -135,6 +143,48 @@ in
             --repeat-penalty 1.0 \
             --jinja \
             --chat-template-kwargs '{"enable_thinking":true}'
+          '';
+        };
+        "qwen3.8:27b-basalt" = {
+          name = "qwen3.8:27b-basalt";
+          ttl = 3600;
+          unloadTimeout = 30;
+          env = [
+            "HOME=/var/cache/llama-swap"
+            "XDG_CACHE_HOME=/var/cache/llama-swap"
+          ];
+          cmd = ''
+            ${pkgs.lib.getExe (pkgs.callPackage ../../../packages/basalt-inference.nix { })} \
+            serve ${modelFiles."qwen38-27b-basalt"} \
+            --alias qwen3.8:27b-basalt \
+            --host 127.0.0.1 \
+            --allowed-host ai.${globals.domain} \
+            --port ''${PORT} \
+            --health-loading 503 \
+            --kv int8 \
+            --max-context 98304
+          '';
+        };
+        "qwen4:35b-a3b-basalt" = {
+          name = "qwen4:35b-a3b-basalt";
+          ttl = 3600;
+          unloadTimeout = 30;
+          env = [
+            "HOME=/var/cache/llama-swap"
+            "XDG_CACHE_HOME=/var/cache/llama-swap"
+          ];
+          cmd = ''
+            ${pkgs.lib.getExe (pkgs.callPackage ../../../packages/basalt-inference.nix { })} \
+            serve ${modelFiles."qwen4-35b-a3b-basalt"} \
+            --alias qwen4:35b-a3b-basalt \
+            --host 127.0.0.1 \
+            --allowed-host ai.${globals.domain} \
+            --port ''${PORT} \
+            --health-loading 503 \
+            --kv int8 \
+            --max-context 262144 \
+            --ple-io ram \
+            --vision dynamic
           '';
         };
       };

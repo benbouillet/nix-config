@@ -38,6 +38,26 @@ let
           api_key: foo
         model_info:
           max_input_tokens: 128000
+          supports_reasoning: true
+
+      - model_name: qwen3.8:27b-basalt
+        litellm_params:
+          model: openai/qwen3.8:27b-basalt
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          max_input_tokens: 98304
+          max_output_tokens: 32768
+
+      - model_name: qwen4:35b-a3b-basalt
+        litellm_params:
+          model: openai/qwen4:35b-a3b-basalt
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          max_input_tokens: 262144
+          max_output_tokens: 32768
+          supports_vision: true
 
       - model_name: gemma4-26b-instruct
         litellm_params:

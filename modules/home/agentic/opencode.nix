@@ -101,11 +101,11 @@ in
       skills = { };
       permission = { };
 
-      provider = {
+      providers = {
         "litellm-r4clette" = {
-          npm = "@ai-sdk/openai-compatible";
+          package = "@opencode/ai/providers/openai-compatible";
           name = "llama-cpp (chewie)";
-          options = {
+          settings = {
             baseURL = "https://litellm.r4clette.com/v1";
           };
           models = {
@@ -115,6 +115,66 @@ in
                 context = 131072;
                 output = 32768;
               };
+              variants = [
+                {
+                  id = "low";
+                  body.reasoning_effort = "low";
+                }
+                {
+                  id = "medium";
+                  body.reasoning_effort = "medium";
+                }
+                {
+                  id = "xhigh";
+                  body.reasoning_effort = "xhigh";
+                }
+              ];
+            };
+            "qwen3.8:27b-basalt" = {
+              name = "Qwen 3.8 27B Basalt (chewie)";
+              limit = {
+                context = 98304;
+                output = 32768;
+              };
+              variants = [
+                {
+                  id = "low";
+                  body.reasoning_effort = "low";
+                }
+                {
+                  id = "medium";
+                  body.reasoning_effort = "medium";
+                }
+                {
+                  id = "xhigh";
+                  body.reasoning_effort = "xhigh";
+                }
+              ];
+            };
+            "qwen4:35b-a3b-basalt" = {
+              name = "Qwen4 35B A3B Basalt (chewie)";
+              capabilities.input = [
+                "text"
+                "image"
+              ];
+              limit = {
+                context = 262144;
+                output = 32768;
+              };
+              variants = [
+                {
+                  id = "low";
+                  body.reasoning_effort = "low";
+                }
+                {
+                  id = "medium";
+                  body.reasoning_effort = "medium";
+                }
+                {
+                  id = "xhigh";
+                  body.reasoning_effort = "xhigh";
+                }
+              ];
             };
             "gemma4-26b-instruct" = {
               name = "Gemma 4 26B-A4B Instruct (local)";
