@@ -59,6 +59,16 @@ let
           max_output_tokens: 32768
           supports_vision: true
 
+      - model_name: qwen3.8:flash-next-basalt
+        litellm_params:
+          model: openai/qwen3.8:flash-next-basalt
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          max_input_tokens: 262144
+          max_output_tokens: 32768
+          supports_vision: true
+
       - model_name: gemma4-26b-instruct
         litellm_params:
           model: openai/gemma4-26b-instruct

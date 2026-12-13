@@ -21,6 +21,10 @@ let
       url = "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/resolve/fde27ca96fb02865c677d689a453ae23e826ddfb/Qwen4-35B-A3B-NVFP4.basalt";
       hash = "sha256-CbyTGxp7jiVE/MK52MVn9y53j9S0y60NfCH3p049B8A=";
     };
+    "qwen38-flash-next-basalt" = pkgs.fetchurl {
+      url = "https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt/resolve/04e6599c57eb043058f1514ce4491f0b730601f3/Qwen3.8-FN-UD-IQ3_XXS.basalt";
+      hash = "sha256-tZs1AAQJ56Dx7KquLWwcu9SpM2lxg8/6RyT13PHdmhE=";
+    };
   };
 
   chatTemplateFile = pkgs.fetchurl {
@@ -183,7 +187,27 @@ in
             --health-loading 503 \
             --kv int8 \
             --max-context 262144 \
-            --ple-io ram \
+            --vision dynamic
+          '';
+        };
+        "qwen3.8:flash-next-basalt" = {
+          name = "qwen3.8:flash-next-basalt";
+          ttl = 3600;
+          unloadTimeout = 30;
+          env = [
+            "HOME=/var/cache/llama-swap"
+            "XDG_CACHE_HOME=/var/cache/llama-swap"
+          ];
+          cmd = ''
+            ${pkgs.lib.getExe (pkgs.callPackage ../../../packages/basalt-inference.nix { })} \
+            serve ${modelFiles."qwen38-flash-next-basalt"} \
+            --alias qwen3.8:flash-next-basalt \
+            --host 127.0.0.1 \
+            --allowed-host ai.${globals.domain} \
+            --port ''${PORT} \
+            --health-loading 503 \
+            --kv int8 \
+            --max-context 262144 \
             --vision dynamic
           '';
         };

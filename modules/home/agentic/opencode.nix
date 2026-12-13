@@ -176,6 +176,31 @@ in
                 }
               ];
             };
+            "qwen3.8:flash-next-basalt" = {
+              name = "Qwen 3.8 Flash-Next Basalt (chewie)";
+              capabilities.input = [
+                "text"
+                "image"
+              ];
+              limit = {
+                context = 262144;
+                output = 32768;
+              };
+              variants = [
+                {
+                  id = "low";
+                  body.reasoning_effort = "low";
+                }
+                {
+                  id = "medium";
+                  body.reasoning_effort = "medium";
+                }
+                {
+                  id = "xhigh";
+                  body.reasoning_effort = "xhigh";
+                }
+              ];
+            };
             "gemma4-26b-instruct" = {
               name = "Gemma 4 26B-A4B Instruct (local)";
               limit = {
