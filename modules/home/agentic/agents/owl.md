@@ -1,7 +1,7 @@
 ---
 description: Qwen worker completing bounded research, diagnosis, implementation, or verification assignments from Raven.
 mode: subagent
-model: litellm-r4clette/qwen3.8:flash-next-basalt#low
+model: litellm-r4clette/qwen4:35b-a3b-basalt
 permissions:
   - action: subagent
     resource: "*"
