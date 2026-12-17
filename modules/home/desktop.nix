@@ -19,6 +19,7 @@
     bitwarden-desktop
     evince
     # rustdesk
+    signal-desktop
   ];
 
   home.pointerCursor.enable = true;
