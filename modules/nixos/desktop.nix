@@ -1,5 +1,4 @@
 {
-  lib,
   username,
   inputs,
   pkgs,

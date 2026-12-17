@@ -89,6 +89,7 @@
     };
     zsh = {
       sessionVariables = {
+        LIBVIRT_DEFAULT_URI = "qemu:///system";
         TENV_AUTO_INSTALL = "true";
         HELM_PLUGINS = "${config.xdg.dataHome}/helm/plugins:${pkgs.kubernetes-helmPlugins.helm-diff}";
       };
