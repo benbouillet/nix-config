@@ -27,9 +27,11 @@ let
     };
   };
 
-  chatTemplateFile = pkgs.fetchurl {
-    url = "https://huggingface.co/froggeric/Qwen-Fixed-Chat-Templates/resolve/main/chat_template.jinja";
-    hash = "sha256-5XaEuuQVYhGlVHPFpjvpdqQFo3q1vlrg5avx31NJxLI=";
+  chatTemplateFile = {
+    qwen38 = pkgs.fetchurl {
+      url = "https://huggingface.co/froggeric/Qwen-Fixed-Chat-Templates/resolve/main/chat_template.jinja";
+      hash = "sha256-5XaEuuQVYhGlVHPFpjvpdqQFo3q1vlrg5avx31NJxLI=";
+    };
   };
 
 in
@@ -110,7 +112,7 @@ in
           # --- chat template ---
           + ''
             --jinja \
-            --chat-template-file ${chatTemplateFile} \
+            --chat-template-file ${chatTemplateFile.qwen38} \
             --chat-template-kwargs '{"reasoning_effort": "medium"}'
           '';
         };
