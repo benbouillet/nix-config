@@ -12,7 +12,7 @@
   stdenv,
 }:
 let
-  version = "0.7.3";
+  version = "0.10.0";
   python = python312.withPackages (ps: [
     ps.jinja2
     ps.markupsafe
