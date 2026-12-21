@@ -24,8 +24,35 @@
   "lockFileMaintenance": {
     "enabled": true
   },
-  "packageRules": [],
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "GrowlyX/tailmux"
+      ],
+      "groupName": "Tailmux",
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks Tailmux release versions only. Before merging, refresh the source revisions and source hashes in both packages/tailmux.nix and packages/tailmux-desktop.nix, refresh vendorHash, cargoHash, and the pnpm dependency hash as needed, and build both packages."
+      ]
+    }
+  ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^packages/tailmux(?:-desktop)?\\.nix$/"
+      ],
+      "matchStrings": [
+        "\\n  version = \"(?<currentValue>[^\"]+)\";"
+      ],
+      "depNameTemplate": "GrowlyX/tailmux",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
     {
       "customType": "regex",
       "managerFilePatterns": [

@@ -31,7 +31,6 @@
         ];
         modules-right = [
           "tray"
-          "custom/tailscale"
           "backlight"
           "wireplumber#source"
           "wireplumber"
@@ -68,19 +67,6 @@
         "tray" = {
           icon-size = 16;
           spacing = 20;
-        };
-        "custom/tailscale" = {
-          return-type = "json";
-          exec = ''
-            if tailscale status --peers=false >/dev/null 2>&1; then
-              ip=$(tailscale status --peers=false | awk 'NR==1 {print $1}')
-              printf '{"text":" 󰱓","tooltip":"Tailscale connected: %s","class":"running"}\n' "$ip"
-            else
-              printf '{"text":" 󰅛","tooltip":"Tailscale - not connected","class":"stopped"}\n'
-            fi
-          '';
-          interval = 5;
-          on-click = "tailscale status --peers=false && tailscale down || tailscale up";
         };
         "wireplumber" = {
           format = "{icon}   {volume}%";
@@ -184,7 +170,6 @@
         #bluetooth,
         #backlight,
         #custom-wlogout,
-        #custom-tailscale,
         #custom-swaync,
         #custom-opencloud,
         #pulseaudio-source,
@@ -198,7 +183,6 @@
           }
         }
 
-        #custom-tailscale.stopped,
         #custom-opencloud.stopped,
         #battery.critical:not(.charging) {
           background-color: #f53c3c;

@@ -4,6 +4,18 @@
   pkgs,
   ...
 }:
+let
+  tailmux = import ../../packages/tailmux.nix { inherit pkgs; };
+  tailmuxDesktop = import ../../packages/tailmux-desktop.nix { inherit pkgs; };
+  tailmuxConfig = pkgs.writeText "tailmux-config.json" ''
+    {
+      "tailnets": [{ "name": "main" }],
+      "http": "127.0.0.1:1056",
+      "tun": { "enabled": true },
+      "updates": { "check": false, "auto": false }
+    }
+  '';
+in
 {
   nixpkgs.config.permittedInsecurePackages = [
     "electron-39.8.10"
@@ -44,13 +56,15 @@
     sops
     age
     nvd
+    tailmux
+    tailmuxDesktop
   ];
+  environment.sessionVariables.TAILMUX_CONFIG = "/home/${username}/.config/tailmux/config.json";
 
   networking = {
     networkmanager = {
       enable = true;
-      # Use systemd-resolved as the DNS backend so NM and Tailscale cooperate
-      # via D-Bus instead of racing to overwrite /etc/resolv.conf
+      # Use systemd-resolved as the DNS backend for per-link split DNS.
       dns = "systemd-resolved";
     };
     useDHCP = false;
@@ -59,15 +73,61 @@
   services.resolved = {
     enable = true;
     settings.Resolve = {
-      DNSSEC = "false"; # Tailscale MagicDNS doesn't support DNSSEC
+      DNSSEC = "false"; # Tailmux MagicDNS doesn't support DNSSEC
       Domains = [ "~." ];
       FallbackDNS = "8.8.8.8 8.8.4.4";
     };
   };
 
-  systemd.network = {
-    enable = true;
-    wait-online.enable = false;
+  systemd = {
+    network = {
+      enable = true;
+      wait-online.enable = false;
+    };
+
+    services.tailmux = {
+      description = "Tailmux tailnet router";
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "network-online.target" ];
+      after = [
+        "network-online.target"
+        "systemd-resolved.service"
+      ];
+      path = [
+        pkgs.iproute2
+        pkgs.systemd
+      ];
+      preStart = ''
+        ${pkgs.coreutils}/bin/install -d -o ${username} -g users -m 0700 /home/${username}/.config/tailmux
+        if [ ! -e /home/${username}/.config/tailmux/config.json ]; then
+          ${pkgs.coreutils}/bin/install -o ${username} -g users -m 0600 ${tailmuxConfig} /home/${username}/.config/tailmux/config.json
+        fi
+      '';
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${tailmux}/bin/tailmux up -config /home/${username}/.config/tailmux/config.json -state-dir /var/lib/tailmux/state";
+        Restart = "always";
+        RestartSec = 3;
+        StateDirectory = "tailmux";
+        StateDirectoryMode = "0700";
+      };
+    };
+
+    user.services.tailmux-desktop = {
+      description = "Tailmux tray";
+      after = [ "graphical-session.target" ];
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      environment = {
+        TAILMUX_API = "http://127.0.0.1:1056";
+        TAILMUX_CONFIG = "/home/${username}/.config/tailmux/config.json";
+      };
+      serviceConfig = {
+        ExecStart = "${tailmuxDesktop}/bin/tailmux-desktop";
+        Restart = "on-failure";
+        RestartSec = 3;
+      };
+    };
   };
 
   boot = {
@@ -141,12 +201,4 @@
     hyprland.enableGnomeKeyring = true;
   };
 
-  # Tailscale
-  services = {
-    tailscale = {
-      enable = true;
-      extraSetFlags = [ "--operator=${username}" ];
-      extraUpFlags = [ "--operator=${username}" ];
-    };
-  };
 }
