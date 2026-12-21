@@ -37,6 +37,18 @@
       "prBodyNotes": [
         "This update tracks Tailmux release versions only. Before merging, refresh the source revisions and source hashes in both packages/tailmux.nix and packages/tailmux-desktop.nix, refresh vendorHash, cargoHash, and the pnpm dependency hash as needed, and build both packages."
       ]
+    },
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "jesdga95/basalt"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks Basalt release versions only. Before merging, refresh the source archive hash in packages/basalt-inference.nix and build the package."
+      ]
     }
   ],
   "customManagers": [
@@ -49,6 +61,19 @@
         "\\n  version = \"(?<currentValue>[^\"]+)\";"
       ],
       "depNameTemplate": "GrowlyX/tailmux",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^packages/basalt-inference\\.nix$/"
+      ],
+      "matchStrings": [
+        "\\n  version = \"(?<currentValue>[^\"]+)\";"
+      ],
+      "depNameTemplate": "jesdga95/basalt",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.*)$",
       "versioningTemplate": "semver"
