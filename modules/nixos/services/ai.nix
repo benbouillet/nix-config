@@ -213,6 +213,39 @@ in
             --vision dynamic
           '';
         };
+        "kokoro:82m" = {
+          name = "kokoro:82m";
+          ttl = 0;
+          concurrencyLimit = 1;
+          useModelName = "kokoro";
+          proxy = "http://127.0.0.1:18880";
+          checkEndpoint = "/health";
+          filters.setParams."voice?" = "af_heart";
+          cmd = "${pkgs.coreutils}/bin/sleep infinity";
+        };
+      };
+      routing = {
+        router = {
+          use = "group";
+          settings.groups = {
+            llm = {
+              swap = true;
+              exclusive = false;
+              members = [
+                "qwen3.8:27b"
+                "gemma4-26b-instruct"
+                "qwen3.8:27b-basalt"
+                "qwen4:35b-a3b-basalt"
+                "qwen3.8:flash-next-basalt"
+              ];
+            };
+            tts = {
+              swap = false;
+              exclusive = false;
+              members = [ "kokoro:82m" ];
+            };
+          };
+        };
       };
     };
   };

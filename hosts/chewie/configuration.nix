@@ -26,6 +26,7 @@ in
     ../../modules/nixos/services/radicale.nix
     ../../modules/nixos/services/vaultwarden.nix
     ../../modules/nixos/services/containers/common.nix
+    ../../modules/nixos/services/containers/kokoro.nix
     ../../modules/nixos/services/containers/arr.nix
     ../../modules/nixos/services/containers/lubelogger.nix
     ../../modules/nixos/services/containers/foundryvtt.nix
