@@ -87,7 +87,7 @@
     };
 
     "nzbget" = {
-      image = "lscr.io/linuxserver/nzbget:26.3.20261204@sha256:4257ff027ce8974cca69a5d8dc7fb562a54c041953b133537569b025b83fd250";
+      image = "lscr.io/linuxserver/nzbget:26.3.20261218@sha256:e9e77ee1f651ed67d1b05dac6dbbac0e07ef59d0fde0a18b82f11ca5475bcd47";
       environment = {
         PUID = toString globals.users.arr.UID;
         PGID = toString globals.groups.containers.GID;
