@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  version = "1.9.0";
+  version = "1.9.5";
   go =
     (pkgs.stdenvNoCC.mkDerivation {
       pname = "go";
