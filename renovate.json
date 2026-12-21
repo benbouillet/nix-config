@@ -88,16 +88,6 @@
       ],
       "autoReplaceStringTemplate": "image = \"{{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}\"",
       "datasourceTemplate": "docker"
-    },
-    {
-      "customType": "regex",
-      "matchStrings": [
-        "values\\s*=\\s*\\[\"nixos/(?<currentValue>\\d+\\.\\d+)\\*\"\\]"
-      ],
-      "depNameTemplate": "NixOS/nixpkgs",
-      "datasourceTemplate": "github-releases",
-      "versioningTemplate": "loose",
-      "autoReplaceStringTemplate": "values = [\"nixos/{{{newValue}}}*\"]"
     }
   ]
 }
