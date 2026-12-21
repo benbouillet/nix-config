@@ -76,6 +76,14 @@ let
           api_key: foo
         model_info:
           max_input_tokens: 128000
+
+      - model_name: kokoro:82m
+        litellm_params:
+          model: openai/kokoro:82m
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          mode: audio_speech
   '';
 in
 {
