@@ -224,7 +224,7 @@ talosctl config node "${CONTROL_PLANE_IP}" "${WORKER_IP[1]}" "${WORKER_IP[2]}" "
 talosctl config info
 ```
 
-The endpoint above is the Kubernetes API URL — it is only used to mint the kubeconfig. For node-level commands (`get`, `health`, `bootstrap`, `etcd`, …) always pass `--endpoints <bare-ip>`, otherwise the client silently dials the endpoint's `:6443` (kube-apiserver, not the Talos API on 50000) and fails with `connection refused` or a TLS error.
+The context endpoint is the TCP dial target for every secure (non-`--insecure`) talosctl command — `--nodes` only tags the request, it never changes where the connection goes. With the `:6443` URL in place, those commands silently dial kube-apiserver instead of the Talos API on 50000: pre-bootstrap that fails with `connection refused` (nothing listening yet), post-bootstrap with `x509: certificate signed by unknown authority` (the API-server cert is signed by the Kubernetes CA, which the Talos client config does not trust). Until the tailnet switch in *Last actions*, always pass `--endpoints <bare-ip>` (no port → auto-filled to 50000) for node-level commands (`get`, `health`, `bootstrap`, `etcd`, …). The endpoint plays no role in minting the kubeconfig: `talosctl kubeconfig` downloads it from the node, where the server URL is baked from the machine config's `controlPlaneEndpoint`.
 
 Also: the RK1 has no RTC — right after a boot, until the clock NTS-syncs, you may see `certificate has expired ... is after 1970-01-02` errors. They self-heal; just retry.
 
@@ -267,4 +267,21 @@ talosctl --endpoints "${CONTROL_PLANE_IP}" --nodes "${CONTROL_PLANE_IP}" etcd sn
 * Add the cluster config to your local kubectl config — this merges into `~/.kube/config` as context `admin@r4cloud` and switches your current-context to it:
 ```sh
 talosctl --endpoints "${CONTROL_PLANE_IP}" --nodes "${CONTROL_PLANE_IP}" kubeconfig
+```
+* Adapt `~/.talos/config` and `~/.kube/config` to Tailscale names instead of local IPs. Both the Talos API (apid) and kube-apiserver serving certs already carry the short MagicDNS name (`r4cloud-node-1`) and the nodes' Tailscale IPs in their SANs — nothing needs re-issuing.
+  * Talos client — the endpoint must be **bare: no scheme, no port**, so talosctl auto-fills the Talos API port 50000 (a `https://…:6443` endpoint reintroduces the silent kube-apiserver dial from the Bootstrapping section):
+  ```sh
+  talosctl config endpoint r4cloud-node-1
+  talosctl config node r4cloud-node-1 r4cloud-node-2 r4cloud-node-3 r4cloud-node-4
+  ```
+  From then on plain `talosctl health`, `get …`, `etcd …` work with no `--endpoints` flag.
+  * kubectl — repoint the merged context's cluster at the short MagicDNS name (it is in the API-server cert SAN; the full `r4cloud-node-1.<tailnet>.ts.net` FQDN is **not**):
+  ```sh
+  kubectl config set-cluster r4cloud --server=https://r4cloud-node-1:6443
+  ```
+  Caveat: this URL is not persisted anywhere on the cluster — `talosctl kubeconfig` always regenerates it from `controlPlaneEndpoint` (the LAN IP from `gen config` time), so re-run the `set-cluster` line after any kubeconfig regeneration.
+
+Finally, make sure that everything is running properly:
+```
+talosctl health --context r4cloud -n r4cloud-node-1
 ```
