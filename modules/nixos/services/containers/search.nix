@@ -43,7 +43,7 @@
     };
 
     "degoog-mcp" = {
-      image = "ghcr.io/degoog-org/mcp:0.4.1@sha256:d8d82d5b8298b23bda4f59155d9850700fe83f6742f77dfb72a7ffee3195cdf2";
+      image = "ghcr.io/degoog-org/mcp:0.5.0@sha256:c178e3281fbe566cc1af990b0478469036bc9741f0837a819ef835f390ef4d0c";
       dependsOn = [ "degoog" ];
       networks = [ "podman" ];
       ports = [
