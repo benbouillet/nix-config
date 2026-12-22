@@ -104,9 +104,9 @@ let
         model_info:
           mode: audio_transcription
 
-      - model_name: kokoro:82m
+      - model_name: pocket-tts
         litellm_params:
-          model: openai/kokoro:82m
+          model: openai/pocket-tts
           api_base: https://ai.${globals.domain}/v1
           api_key: foo
         model_info:

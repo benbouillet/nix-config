@@ -318,6 +318,21 @@ in
           filters.setParams."voice?" = "af_heart";
           cmd = "${pkgs.coreutils}/bin/sleep infinity";
         };
+        "pocket-tts" = {
+          name = "pocket-tts";
+          ttl = 0;
+          concurrencyLimit = 1;
+          checkEndpoint = "/health";
+          env = [
+            "HOME=/var/cache/llama-swap"
+            "XDG_CACHE_HOME=/var/cache/llama-swap"
+            "HF_HOME=/var/cache/llama-swap/huggingface"
+          ];
+          cmd = ''
+            ${pkgs.lib.getExe (pkgs.callPackage ../../../packages/pocket-tts-openai/package.nix { })} \
+            --port ''${PORT}
+          '';
+        };
       };
       routing = {
         router = {
@@ -338,7 +353,10 @@ in
             tts = {
               swap = false;
               exclusive = false;
-              members = [ "kokoro:82m" ];
+              members = [
+                "kokoro:82m"
+                "pocket-tts"
+              ];
             };
             embeddings = {
               swap = false;

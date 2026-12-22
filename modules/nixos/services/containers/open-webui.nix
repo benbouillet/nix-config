@@ -95,8 +95,8 @@
 
       AUDIO_TTS_ENGINE = "openai";
       AUDIO_TTS_OPENAI_API_BASE_URL = "http://${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}/v1";
-      AUDIO_TTS_MODEL = "kokoro:82m";
-      AUDIO_TTS_VOICE = "ff_siwis";
+      AUDIO_TTS_MODEL = "pocket-tts";
+      AUDIO_TTS_VOICE = "estelle";
 
       ENABLE_VERSION_UPDATE_CHECK = "false";
       ENABLE_OTEL = "false";
