@@ -64,6 +64,7 @@ stdenvNoCC.mkDerivation {
 
     makeWrapper "$out/share/basalt/bin/basalt" "$out/bin/basalt" \
       --prefix PATH : "${python}/bin" \
+      --prefix LD_LIBRARY_PATH : "$runtimeLibs" \
       --run "cd '$out/share/basalt'"
 
     runHook postInstall
