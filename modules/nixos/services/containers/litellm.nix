@@ -69,6 +69,15 @@ let
           max_output_tokens: 32768
           supports_vision: true
 
+      - model_name: muse-glimmer:1.5-basalt
+        litellm_params:
+          model: openai/muse-glimmer:1.5-basalt
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          max_input_tokens: 262144
+          supports_vision: true
+
       - model_name: gemma4-26b-instruct
         litellm_params:
           model: openai/gemma4-26b-instruct
