@@ -39,6 +39,7 @@ in
     ../../modules/nixos/services/containers/linkding.nix
     ../../modules/nixos/services/containers/bentopdf.nix
     ../../modules/nixos/services/containers/litellm.nix
+    ../../modules/nixos/services/containers/excalidraw.nix
   ];
 
   system.stateVersion = "24.05"; # DO NOT MODIFY

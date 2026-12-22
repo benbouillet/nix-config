@@ -322,6 +322,15 @@ in
        reverse_proxy chewie.tailscale:${toString globals.ports.bentopdf}
     }
 
+    @excalidraw host draw.${globals.domain}
+    handle @excalidraw {
+       forward_auth http://chewie.tailscale:${toString globals.ports.authelia} {
+         uri /api/authz/forward-auth
+         copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+       }
+       reverse_proxy chewie.tailscale:${toString globals.ports.excalidraw}
+    }
+
     # From modules/nixos/services/authentication.nix
     @auth host auth.${globals.domain}
     handle @auth {

@@ -181,6 +181,11 @@
               policy = "one_factor";
               subject = "group:monitoring";
             }
+            {
+              domain = "draw.${globals.domain}";
+              policy = "one_factor";
+              subject = "group:tools";
+            }
           ];
         };
 
