@@ -25,6 +25,7 @@ This repository is my configuration for a Nix flake-based homelab.
 ## Documentation
 
 - [Kylo Raspberry Pi](docs/kylo.md): installer and camera-node operational notes.
+- [Open WebUI](docs/open-webui.md): access, storage, privacy, and operational prerequisites.
 - [Storage](docs/storage.md): ZFS dataset change workflow.
 - [Temporary workarounds](docs/workarounds.md): current source-backed workaround status.
 

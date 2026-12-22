@@ -39,6 +39,7 @@ in
     ../../modules/nixos/services/containers/linkding.nix
     ../../modules/nixos/services/containers/bentopdf.nix
     ../../modules/nixos/services/containers/litellm.nix
+    ../../modules/nixos/services/containers/open-webui.nix
     ../../modules/nixos/services/containers/excalidraw.nix
   ];
 

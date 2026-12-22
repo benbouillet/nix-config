@@ -322,6 +322,21 @@ in
        reverse_proxy chewie.tailscale:${toString globals.ports.bentopdf}
     }
 
+    @openwebui host chat.${globals.domain}
+    handle @openwebui {
+      @openwebui_tailnet remote_ip ${globals.tailnetCidr}
+      handle @openwebui_tailnet {
+        forward_auth http://chewie.tailscale:${toString globals.ports.authelia} {
+          uri /api/authz/forward-auth
+          copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+        }
+        reverse_proxy chewie.tailscale:${toString globals.ports."open-webui"}
+      }
+      handle {
+        respond "Forbidden" 403
+      }
+    }
+
     @excalidraw host draw.${globals.domain}
     handle @excalidraw {
        forward_auth http://chewie.tailscale:${toString globals.ports.authelia} {

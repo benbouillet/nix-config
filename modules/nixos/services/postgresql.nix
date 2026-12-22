@@ -36,6 +36,11 @@
     owner = "postgres";
     mode = "0400";
   };
+  sops.secrets."postgresql/open-webui" = {
+    owner = "postgres";
+    mode = "0400";
+    restartUnits = [ "postgresql-passwords.service" ];
+  };
 
   services.postgresql = {
     enable = true;
@@ -63,6 +68,7 @@
       host    paperless    paperless    ${globals.podmanBridgeCIDR}  scram-sha-256
       host    litellm      litellm      ${globals.podmanBridgeCIDR}  scram-sha-256
       host    degoog       degoog       ${globals.podmanBridgeCIDR}  scram-sha-256
+      host    openwebui    openwebui    ${globals.podmanBridgeCIDR}  scram-sha-256
     '';
   };
 
@@ -98,6 +104,9 @@
       psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='degoog'" | grep -q 1 || psql -tAc "CREATE ROLE degoog WITH LOGIN;"
       psql -tAc "SELECT 1 FROM pg_database WHERE datname='degoog'" | grep -q 1 || psql -tAc "CREATE DATABASE degoog OWNER degoog;"
       psql -tAc "ALTER ROLE degoog PASSWORD '$(cat ${config.sops.secrets."postgresql/degoog".path})';"
+      psql -tAc "ALTER ROLE openwebui PASSWORD '$(cat ${
+        config.sops.secrets."postgresql/open-webui".path
+      })';"
     '';
   };
 }

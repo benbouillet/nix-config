@@ -47,6 +47,10 @@
     owner = globals.users.authelia.name;
     mode = "0400";
   };
+  sops.secrets."authelia/oidcClientSecretOpenWebUI" = {
+    owner = globals.users.authelia.name;
+    mode = "0400";
+  };
   sops.secrets."authelia/usersDatabase" = {
     owner = globals.users.authelia.name;
     group = globals.groups.authentication.name;
@@ -195,6 +199,16 @@
             id_token = "1h";
             refresh_token = "720h";
           };
+          authorization_policies."open-webui-bootstrap" = {
+            default_policy = "deny";
+            rules = [
+              {
+                policy = "one_factor";
+                subject = "group:ai";
+              }
+            ];
+          };
+          claims_policies.open-webui = { };
           cors = {
             endpoints = [
               "authorization"
@@ -270,6 +284,24 @@
                   redirect_uris:
                     - 'https://grafana.${globals.domain}/login/generic_oauth'
                   scopes: ['openid', 'profile', 'groups', 'email']
+                  response_types: ['code']
+                  grant_types: ['authorization_code']
+                  access_token_signed_response_alg: 'none'
+                  userinfo_signed_response_alg: 'none'
+                  token_endpoint_auth_method: 'client_secret_basic'
+                - client_id: 'open-webui'
+                  client_name: 'Open WebUI'
+                  client_secret: {{ secret "${
+                    config.sops.secrets."authelia/oidcClientSecretOpenWebUI".path
+                  }" }}
+                  public: false
+                  authorization_policy: 'open-webui-bootstrap'
+                  claims_policy: 'open-webui'
+                  require_pkce: true
+                  pkce_challenge_method: 'S256'
+                  redirect_uris:
+                    - 'https://chat.${globals.domain}/oauth/oidc/callback'
+                  scopes: ['openid', 'email', 'profile', 'groups']
                   response_types: ['code']
                   grant_types: ['authorization_code']
                   access_token_signed_response_alg: 'none'
