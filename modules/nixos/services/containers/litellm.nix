@@ -89,6 +89,7 @@ let
       - model_name: cohere-transcribe-2.0
         litellm_params:
           model: openai/cohere-transcribe-2.0
+          response_format: json
           api_base: https://ai.${globals.domain}/v1
           api_key: foo
         model_info:
