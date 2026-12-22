@@ -1,28 +1,8 @@
 { pkgs }:
 let
   version = "2.1.3";
-  go =
-    (pkgs.stdenvNoCC.mkDerivation {
-      pname = "go";
-      version = "1.27.4";
-      src = pkgs.fetchurl {
-        url = "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz";
-        hash = "sha256-ciZzbCM5cZzaKPvzpU1xqmO87+N26YzvAANCaNqySEA=";
-      };
-      sourceRoot = "go";
-      installPhase = ''
-        mkdir -p $out/lib $out/bin
-        cp -a . $out/lib/go
-        ln -s $out/lib/go/bin/go $out/bin/go
-      '';
-    })
-    // {
-      CGO_ENABLED = 0;
-      GOOS = "linux";
-      GOARCH = "amd64";
-    };
 in
-(pkgs.buildGoModule.override { inherit go; }) {
+pkgs.buildGoModule {
   pname = "tailmux";
   inherit version;
 
