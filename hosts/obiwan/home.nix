@@ -69,6 +69,7 @@
       Include ~/.ssh/chewie-alt.conf
       Include ~/.ssh/yoda.conf
       Include ~/.ssh/yoda-alt.conf
+      Include ~/.ssh/leia.conf
     '';
   };
 
