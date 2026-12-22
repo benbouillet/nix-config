@@ -51,6 +51,66 @@
       "prBodyNotes": [
         "This update tracks Basalt release versions only. Before merging, refresh the source archive hash in packages/basalt-inference.nix and build the package."
       ]
+    },
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "betaflight/betaflight-app"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks Betaflight Configurator release versions only. Before merging, refresh the AppImage hash in packages/betaflight-configurator.nix and build the package."
+      ]
+    },
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "runs-on/cli"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks RunsOn CLI release versions only. Before merging, refresh the binary hash in packages/runs-on-cli/package.nix and build the package."
+      ]
+    },
+    {
+      "matchDatasources": [
+        "github-tags"
+      ],
+      "matchPackageNames": [
+        "ggml-org/llama.cpp"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks llama.cpp upstream bNNNNN release/build tags only. Before merging, refresh the source hash and npmDepsHash in modules/nixos/overlays.nix, align buildNumber and buildCommit with the selected tag's commit, review any visible version/build metadata as needed, and build llama.cpp."
+      ]
+    },
+    {
+      "matchDatasources": [
+        "github-tags"
+      ],
+      "matchPackageNames": [
+        "zsh-users/zsh-autosuggestions"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks zsh-autosuggestions tags only. Before merging, refresh the source hash in modules/home/zsh.nix and verify the Home Manager build."
+      ]
+    },
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "supercaracal/scram-sha-256"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "This update tracks scram-sha-256 release versions only. Before merging, refresh the source hash and vendorHash in flake.nix and build the dev shell/package."
+      ]
     }
   ],
   "customManagers": [
@@ -78,6 +138,67 @@
       "depNameTemplate": "jesdga95/basalt",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^packages/betaflight-configurator\\.nix$/"
+      ],
+      "matchStrings": [
+        "\\n  version = \\\"(?<currentValue>[^\\\"]+)\\\";"
+      ],
+      "depNameTemplate": "betaflight/betaflight-app",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^packages/runs-on-cli/package\\.nix$/"
+      ],
+      "matchStrings": [
+        "\\n  version = \\\"(?<currentValue>[^\\\"]+)\\\";"
+      ],
+      "depNameTemplate": "runs-on/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^modules\\/nixos\\/overlays\\.nix$/"
+      ],
+      "matchStrings": [
+        "owner = \\\"ggml-org\\\";\\s*repo = \\\"llama\\.cpp\\\";\\s*rev = \\\"(?<currentValue>b\\d+)\\\";"
+      ],
+      "depNameTemplate": "ggml-org/llama.cpp",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^b(?<major>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^modules\\/home\\/zsh\\.nix$/"
+      ],
+      "matchStrings": [
+        "repo = \\\"zsh-autosuggestions\\\";\\s*rev = \\\"(?<currentValue>v[^\\\"]+)\\\";"
+      ],
+      "depNameTemplate": "zsh-users/zsh-autosuggestions",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^flake\\.nix$/"
+      ],
+      "matchStrings": [
+        "owner = \\\"supercaracal\\\";\\s*repo = \\\"scram-sha-256\\\";\\s*rev = \\\"(?<currentValue>v[^\\\"]+)\\\";"
+      ],
+      "depNameTemplate": "supercaracal/scram-sha-256",
+      "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
     },
     {
