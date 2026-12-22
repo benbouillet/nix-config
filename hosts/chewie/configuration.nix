@@ -13,6 +13,7 @@ in
     ./gpu.nix
     ./impermanence.nix
     ../../modules/nixos/common.nix
+    ../../modules/nixos/overlays.nix
     ../../modules/nixos/server.nix
     ../../modules/nixos/ssd.nix
     ../../modules/nixos/zfs.nix

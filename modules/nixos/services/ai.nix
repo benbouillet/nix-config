@@ -25,7 +25,33 @@ let
       url = "https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt/resolve/04e6599c57eb043058f1514ce4491f0b730601f3/Qwen3.8-FN-UD-IQ3_XXS.basalt";
       hash = "sha256-tZs1AAQJ56Dx7KquLWwcu9SpM2lxg8/6RyT13PHdmhE=";
     };
+    "muse-glimmer-1.5-basalt" = pkgs.fetchurl {
+      url = "https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt/resolve/cc9927ff66a17699b784c3840ca2537e61a841d3/Muse-Glimmer-1.5-30B-NVFP4.basalt";
+      hash = "sha256-geIt4oHoaHkzPtyR9aCxyeC72YxY+abaATkhJgyrOF4=";
+    };
+    "embeddinggemma-2" = pkgs.fetchurl {
+      url = "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/resolve/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/embeddinggemma-2-BF16.gguf";
+      hash = "sha256-aLrinWL7jH0j6Y0h/UZidT3dY25rYrinDf4FmphE8hY=";
+    };
+    "cohere-transcribe-2.0" = pkgs.fetchurl {
+      url = "https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF/resolve/b26fe47af11efd31155c56ae45299a56840fcfb8/cohere-transcribe-2.0-Q4_K_M.gguf";
+      hash = "sha256-5KJwIqvXMg7KBI/9svkn2ECU4N7HTVTYLjMuM3h+GQg=";
+    };
+    "cohere-transcribe-2.0-mmproj" = pkgs.fetchurl {
+      url = "https://huggingface.co/ggml-org/cohere-transcribe-2.0-GGUF/resolve/b26fe47af11efd31155c56ae45299a56840fcfb8/mmproj-cohere-transcribe-2.0-Q8_0.gguf";
+      hash = "sha256-DkVK+gvmehvQub2e4E3dPtrsYToLpwnQ75sGcAC5Sno=";
+    };
   };
+
+  cohereTranscribeChatTemplate = pkgs.writeText "cohere-transcribe-2.0-chat-template.jinja" ''
+    {%- set ns = namespace(task='<|clean|><|unklang|>') -%}
+    {%- for message in messages -%}
+    {%- if message['role'] == 'system' -%}{%- set ns.task = message['content'] | replace('<|verbatim|>', '<|clean|>') -%}
+    {%- elif message['role'] == 'user' -%}{{- message['content'] -}}
+    {%- endif -%}
+    {%- endfor -%}
+    {{- '<|startofcontext|><|startoftranscript|><|pnc|>' ~ ns.task -}}
+  '';
 
   chatTemplateFile = {
     qwen38 = pkgs.fetchurl {
@@ -213,6 +239,75 @@ in
             --vision dynamic
           '';
         };
+        "muse-glimmer:1.5-basalt" = {
+          name = "muse-glimmer:1.5-basalt";
+          ttl = 3600;
+          unloadTimeout = 30;
+          env = [
+            "HOME=/var/cache/llama-swap"
+            "XDG_CACHE_HOME=/var/cache/llama-swap"
+          ];
+          cmd = ''
+            ${pkgs.lib.getExe (pkgs.callPackage ../../../packages/basalt-inference.nix { })} \
+            serve ${modelFiles."muse-glimmer-1.5-basalt"} \
+            --alias muse-glimmer:1.5-basalt \
+            --host 127.0.0.1 \
+            --allowed-host ai.${globals.domain} \
+            --port ''${PORT} \
+            --health-loading 503 \
+            --kv int8 \
+            --max-context 262144 \
+            --vision dynamic
+          '';
+        };
+        "embeddinggemma-2" = {
+          name = "embeddinggemma-2";
+          ttl = 0;
+          cmd = ''
+            ${pkgs.lib.getExe' pkgs.llama-cpp "llama-server"} \
+            --host 127.0.0.1 \
+            --port ''${PORT} \
+            -m ${modelFiles."embeddinggemma-2"} \
+            --no-webui \
+            --no-mmproj \
+            --parallel 1 \
+            --embedding \
+            --pooling mean \
+            --device none \
+            --n-gpu-layers 0 \
+            --no-op-offload \
+            --no-kv-offload \
+            --threads 4 \
+            --threads-batch 4 \
+            --ctx-size 8192 \
+            --batch-size 8192 \
+            --ubatch-size 8192
+          '';
+        };
+        "cohere-transcribe-2.0" = {
+          name = "cohere-transcribe-2.0";
+          ttl = 0;
+          cmd = ''
+            ${pkgs.lib.getExe' pkgs.llama-cpp "llama-server"} \
+            --host 127.0.0.1 \
+            --port ''${PORT} \
+            -m ${modelFiles."cohere-transcribe-2.0"} \
+            --mmproj ${modelFiles."cohere-transcribe-2.0-mmproj"} \
+            --jinja \
+            --chat-template-file ${cohereTranscribeChatTemplate} \
+            --no-webui \
+            --parallel 1 \
+            --device none \
+            --n-gpu-layers 0 \
+            --no-op-offload \
+            --no-kv-offload \
+            --mmproj-device none \
+            --no-mmproj-offload \
+            --threads 4 \
+            --threads-batch 4 \
+            --ctx-size 8192
+          '';
+        };
         "kokoro:82m" = {
           name = "kokoro:82m";
           ttl = 0;
@@ -237,12 +332,23 @@ in
                 "qwen3.8:27b-basalt"
                 "qwen4:35b-a3b-basalt"
                 "qwen3.8:flash-next-basalt"
+                "muse-glimmer:1.5-basalt"
               ];
             };
             tts = {
               swap = false;
               exclusive = false;
               members = [ "kokoro:82m" ];
+            };
+            embeddings = {
+              swap = false;
+              exclusive = false;
+              members = [ "embeddinggemma-2" ];
+            };
+            transcription = {
+              swap = false;
+              exclusive = false;
+              members = [ "cohere-transcribe-2.0" ];
             };
           };
         };

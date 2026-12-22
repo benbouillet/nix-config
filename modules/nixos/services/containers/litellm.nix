@@ -77,6 +77,23 @@ let
         model_info:
           max_input_tokens: 128000
 
+      - model_name: embeddinggemma-2
+        litellm_params:
+          model: openai/embeddinggemma-2
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          mode: embedding
+          max_input_tokens: 8192
+
+      - model_name: cohere-transcribe-2.0
+        litellm_params:
+          model: openai/cohere-transcribe-2.0
+          api_base: https://ai.${globals.domain}/v1
+          api_key: foo
+        model_info:
+          mode: audio_transcription
+
       - model_name: kokoro:82m
         litellm_params:
           model: openai/kokoro:82m

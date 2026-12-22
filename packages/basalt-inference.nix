@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/jesdga95/basalt/releases/download/v${version}/basalt-v${version}-linux-x64.tar.gz";
-    hash = "sha256-gAOVplIBV+Agltk5dUjo2g9JIHfhO0yPvECWWRMoUqM=";
+    hash = "sha256-l3BiDakn0ctubT4KUjXwTzzRLUlFeug3Bg3tCDMlE5I=";
   };
 
   nativeBuildInputs = [
@@ -48,7 +48,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
 
     mkdir -p "$out/share/basalt" "$out/bin"
-    cp -a bin data docs serve tools LICENSE README.md THIRD_PARTY_LICENSES requirements.txt "$out/share/basalt/"
+    cp -a bin data docs serve tools LICENSE README.md THIRD_PARTY_LICENSES pyproject.toml uv.lock "$out/share/basalt/"
 
     runtimeLibs="${
       lib.makeLibraryPath [
