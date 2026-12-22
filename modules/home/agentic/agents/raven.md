@@ -1,7 +1,7 @@
 ---
 description: Primary Qwen agent for direct work and bounded delegation to Owl.
 mode: primary
-model: litellm-r4clette/qwen4:35b-a3b-basalt
+model: litellm-r4clette/muse-glimmer:1.5-basalt#high
 permissions:
   - action: subagent
     resource: "*"

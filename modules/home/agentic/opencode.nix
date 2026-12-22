@@ -201,6 +201,23 @@ in
                 }
               ];
             };
+            "muse-glimmer:1.5-basalt" = {
+              name = "Muse Glimmer 1.5 Basalt (chewie)";
+              capabilities.input = [
+                "text"
+                "image"
+              ];
+              capabilities.reasoning = {
+                supported = true;
+                effort = [
+                  "low"
+                  "medium"
+                  "high"
+                  "xhigh"
+                ];
+              };
+              limit.context = 262144;
+            };
             "gemma4-26b-instruct" = {
               name = "Gemma 4 26B-A4B Instruct (local)";
               limit = {
