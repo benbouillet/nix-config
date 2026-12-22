@@ -1,9 +1,16 @@
 {
+  config,
   lib,
   globals,
   ...
 }:
 {
+  sops.secrets."services/vane/env" = {
+    mode = "0400";
+    owner = "root";
+    group = "root";
+  };
+
   systemd.tmpfiles.rules = lib.mkAfter [
     "d ${globals.zfs.services.apps.mountPoint}/vane 0755 0 0 - -"
   ];
@@ -23,9 +30,9 @@
         "--pids-limit=256"
       ];
       environment = {
-        OPENAI_BASE_URL = "http://host.containers.internal:${toString globals.ports.llama-swap}/v1";
-        OPENAI_API_KEY = "dummy";
+        OPENAI_BASE_URL = "http://${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}/v1";
       };
+      environmentFiles = [ config.sops.secrets."services/vane/env".path ];
     };
   };
 
