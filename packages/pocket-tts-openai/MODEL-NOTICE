@@ -1,0 +1,30 @@
+Pocket TTS model and voice assets
+
+The model weights, tokenizer files, and precomputed voice states distributed in
+the `assets` directory are from the Kyutai model repository:
+
+  https://huggingface.co/kyutai/pocket-tts-without-voice-cloning
+
+The model card identifies Kyutai as the publisher and lists the model authors
+as Manu Orsini, Simon Rouard, Gabriel De Marmiesse, Václav Volhejn, Neil
+Zeghidour, and Alexandre Défossez. It lists the license as Creative Commons
+Attribution 4.0 International (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+The distributed assets and their pinned source revisions are:
+
+  English model bundle: a7056f505a4a8ca72d8b5fb1440071d6f1a35739
+  French model bundle: 1e08e6a23401048648a9fdcfde2f89348215c2a7
+  English tokenizer: 00eac05ed3d16bdc3f6b5d598874019c34a89214
+  French tokenizer: 8843db76457a91db32077edf8dfcd1c0e3e755fd
+  alba voice state: a7056f505a4a8ca72d8b5fb1440071d6f1a35739
+  estelle voice state: a7056f505a4a8ca72d8b5fb1440071d6f1a35739
+
+The downloaded model, tokenizer, and voice-state files are redistributed
+unchanged. English and French YAML configs are generated from the Pocket TTS
+package's upstream configs with their asset paths rewritten to local Nix store
+paths; these configs are adaptations, not unchanged upstream files.
+
+This notice applies to the model and voice assets above. It does not state or
+change the license of the Pocket TTS adapter code or its dependencies.
