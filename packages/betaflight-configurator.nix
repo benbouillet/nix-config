@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  version = "2026.6.1";
+  version = "2026.12.2";
   src = pkgs.fetchurl {
     url = "https://github.com/betaflight/betaflight-configurator/releases/download/${version}/betaflight-${version}-amd64.AppImage";
     hash = "sha256-oXd5EgEa4cg8Qt6u74w043zeAyUbMqS64z7VsvWjpe8=";
