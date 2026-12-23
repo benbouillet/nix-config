@@ -258,7 +258,7 @@
             src = spkgs.fetchFromGitHub {
               owner = "supercaracal";
               repo = "scram-sha-256";
-              rev = "v1.1.0";
+              rev = "v1.1.2";
               hash = "sha256-gl0q3q/24CALYuK9v23c9PZZPdmdSzkR6fAfLeLrgBA=";
             };
             vendorHash = "sha256-L7nK+w4CB2H3b6vL0ZoFfaRMgCmpqzQo8ThMM60C76I=";
