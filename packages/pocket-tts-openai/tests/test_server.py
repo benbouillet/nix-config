@@ -219,6 +219,8 @@ class LocalModelLoadingTests(unittest.TestCase):
     def test_load_app_uses_only_local_packaged_assets(self):
         from pocket_tts import TTSModel
 
+        original_enabled = torch.backends.mkldnn.enabled
+        self.addCleanup(setattr, torch.backends.mkldnn, "enabled", original_enabled)
         with tempfile.TemporaryDirectory() as temporary_directory:
             assets_dir = Path(temporary_directory)
             for name in (
@@ -261,6 +263,29 @@ class LocalModelLoadingTests(unittest.TestCase):
                     "estelle": (french_model, "estelle-state"),
                 }
             )
+
+    def test_load_app_disables_mkldnn_before_loading_models(self):
+        from pocket_tts import TTSModel
+
+        original_enabled = torch.backends.mkldnn.enabled
+        self.addCleanup(setattr, torch.backends.mkldnn, "enabled", original_enabled)
+        torch.backends.mkldnn.enabled = True
+        models = [mock.Mock(), mock.Mock()]
+
+        def load_model(**kwargs):
+            self.assertFalse(torch.backends.mkldnn.enabled)
+            model = models.pop(0)
+            model.get_state_for_audio_prompt.return_value = "voice-state"
+            return model
+
+        with mock.patch.object(
+            TTSModel,
+            "load_model",
+            side_effect=load_model,
+        ) as load:
+            server.load_app()
+
+        self.assertEqual(load.call_count, 2)
 
 
 if __name__ == "__main__":

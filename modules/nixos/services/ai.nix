@@ -321,7 +321,6 @@ in
         "pocket-tts" = {
           name = "pocket-tts";
           ttl = 0;
-          concurrencyLimit = 1;
           checkEndpoint = "/health";
           env = [
             "HOME=/var/cache/llama-swap"

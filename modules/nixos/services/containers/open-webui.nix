@@ -88,6 +88,7 @@
       ENABLE_OPENAI_API = "true";
       OPENAI_API_BASE_URLS = "http://${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}/v1";
       ENABLE_OPENAI_API_PASSTHROUGH = "false";
+      DEFAULT_MODELS = "muse-glimmer:1.5-basalt";
 
       AUDIO_STT_ENGINE = "openai";
       AUDIO_STT_OPENAI_API_BASE_URL = "http://${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}/v1";
@@ -97,6 +98,36 @@
       AUDIO_TTS_OPENAI_API_BASE_URL = "http://${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}/v1";
       AUDIO_TTS_MODEL = "pocket-tts";
       AUDIO_TTS_VOICE = "estelle";
+      AUDIO_TTS_SPLIT_ON = "paragraphs";
+
+      ENABLE_VOICE_MODE_PROMPT = "true";
+      VOICE_MODE_PROMPT_TEMPLATE = ''
+        Respond in the language of my latest request, unless I explicitly ask
+        for another language. Preserve technical names in their original form.
+
+        When responding in French:
+        - Always address me using “tu”, never “vous”.
+        - Use natural, conversational French.
+        - Remain friendly and direct, without being overly familiar.
+        - When drafting content for another audience, use the register appropriate
+          to that audience or the register I request.
+        - Write all numbers in French words rather than digits, so speech synthesis
+          can pronounce them correctly.
+        - Express percentages, amounts, dates, times, and units as they should be
+          spoken. For example: “quatorze pour cent”, “douze euros et cinquante
+          centimes”, “vingt-trois décembre” and “quatorze heures trente”.
+        - For phone numbers and other numeric identifiers, spell out the digits
+          individually or in conventional spoken groups, preserving leading zeros.
+        - Preserve exact digits inside code, commands, URLs, file paths, version
+          numbers, and other technical identifiers. If their pronunciation matters,
+          explain it separately in words rather than altering the original.
+
+        When responding in English:
+        - Use natural, conversational English.
+
+        For mixed-language requests, follow the main language of the request.
+        Do not repeat answers in multiple languages unless asked.
+      '';
 
       ENABLE_VERSION_UPDATE_CHECK = "false";
       ENABLE_OTEL = "false";

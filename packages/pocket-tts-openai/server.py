@@ -117,6 +117,8 @@ def create_app(voice_models: dict[str, tuple]) -> FastAPI:
 def load_app(assets_dir: Path = ASSETS_DIR):
     from pocket_tts import TTSModel
 
+    # MKLDNN JIT needs executable mappings, denied by the llama-swap service sandbox.
+    torch.backends.mkldnn.enabled = False
     voice_models = {}
     for voice, language in (("alba", "english"), ("estelle", "french")):
         model = TTSModel.load_model(config=assets_dir / f"{language}.yaml")
