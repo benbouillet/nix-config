@@ -234,7 +234,7 @@ in
           type = "local";
           command = [ "mcp-nixos" ];
         };
-        degoog = {
+        searxng = {
           disabled = true;
           type = "remote";
           url = "https://search.r4clette.com/mcp";

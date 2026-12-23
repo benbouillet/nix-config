@@ -174,15 +174,28 @@ in
 
     # From modules/nixos/services/containers/search.nix
 
-    @degoog_mcp {
+    @searxng_mcp {
       host search.${globals.domain}
+      path /mcp*
+    }
+    handle @searxng_mcp {
+      reverse_proxy chewie.tailscale:${toString globals.ports.searxng-mcp}
+    }
+
+    @searxng host search.${globals.domain}
+    handle @searxng {
+      reverse_proxy chewie.tailscale:${toString globals.ports.searxng}
+    }
+
+    @degoog_mcp {
+      host degoog.${globals.domain}
       path /mcp*
     }
     handle @degoog_mcp {
       reverse_proxy chewie.tailscale:${toString globals.ports.degoog-mcp}
     }
 
-    @degoog host search.${globals.domain}
+    @degoog host degoog.${globals.domain}
     handle @degoog {
       reverse_proxy chewie.tailscale:${toString globals.ports.degoog}
     }
