@@ -24,6 +24,7 @@ This repository is my configuration for a Nix flake-based homelab.
 
 ## Documentation
 
+- [Ubuntu desktop VM](docs/ubuntu-vm.md): Obiwan's declarative Ubuntu guest and access instructions.
 - [Kylo Raspberry Pi](docs/kylo.md): installer and camera-node operational notes.
 - [Open WebUI](docs/open-webui.md): access, storage, privacy, and operational prerequisites.
 - [Storage](docs/storage.md): ZFS dataset change workflow.

@@ -23,6 +23,7 @@ in
     ./hardware-configuration.nix
     ./networking.nix
     ./ssh.nix
+    ./ubuntu-vm.nix
     ../../modules/nixos/common.nix
     ../../modules/nixos/agentic.nix
     ../../modules/nixos/desktop.nix
