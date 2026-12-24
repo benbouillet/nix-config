@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  version = "2.1.3";
+  version = "2.2.0";
 in
 pkgs.buildGoModule {
   pname = "tailmux";
