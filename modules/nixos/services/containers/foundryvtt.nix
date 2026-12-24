@@ -17,7 +17,7 @@
 
   virtualisation.oci-containers.containers = {
     "foundryvtt" = {
-      image = "ghcr.io/felddy/foundryvtt:14.371.1@sha256:74fe11fe567ff16ade5a24b18cdf9a60164597ded76379365b7ca50952d55bdc";
+      image = "ghcr.io/felddy/foundryvtt:14.371.2@sha256:c19fb7bfce309a4fc3dc7e652b6303df56eca85fb59f2245038804b20eedf9e6";
       ports = [
         "${globals.hosts.chewie.tailscale}:${toString globals.ports.foundryvtt}:30000"
       ];
