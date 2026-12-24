@@ -14,10 +14,12 @@ let
   };
   cloudConfig = pkgs.writeText "ubuntu-desktop-user-data" ''
     #cloud-config
+    groups:
+      - lxd
     users:
       - name: ${username}
         gecos: ${username}
-        groups: [adm, sudo]
+        groups: [adm, sudo, lxd]
         shell: /bin/bash
         sudo: 'ALL=(ALL) NOPASSWD:ALL'
         lock_passwd: true
