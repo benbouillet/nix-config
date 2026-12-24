@@ -26,3 +26,5 @@ id_ed25519_sk
 .env.local
 .docs
 __pycache__/
+docs/research
+.playwright-mcp
