@@ -158,6 +158,15 @@ in
         SMTP_PORT = "587";
         SMTP_SENDER_EMAIL = "admin@${globals.domain}";
         SMTP_USERNAME = "admin@${globals.domain}";
+        GENERIC_CLIENT_ID = "litellm";
+        GENERIC_AUTHORIZATION_ENDPOINT = "https://auth.${globals.domain}/api/oidc/authorization";
+        GENERIC_TOKEN_ENDPOINT = "https://auth.${globals.domain}/api/oidc/token";
+        GENERIC_USERINFO_ENDPOINT = "https://auth.${globals.domain}/api/oidc/userinfo";
+        GENERIC_SCOPE = "openid email profile litellm-role";
+        GENERIC_USER_ID_ATTRIBUTE = "sub";
+        GENERIC_INCLUDE_TOKEN_CLAIMS = "true";
+        GENERIC_CLIENT_USE_PKCE = "true";
+        GENERIC_USER_ROLE_ATTRIBUTE = "litellm_role";
       };
       environmentFiles = [ config.sops.secrets."services/litellm/env".path ];
       extraOptions = [
@@ -171,6 +180,16 @@ in
   };
 
   services.authelia.instances."raclette".settings = {
+    identity_providers.oidc.authorization_policies.litellm = {
+      default_policy = "deny";
+      rules = [
+        {
+          policy = "one_factor";
+          subject = "group:admins";
+        }
+      ];
+    };
+
     access_control.rules = [
       {
         domain = "litellm.${globals.domain}";

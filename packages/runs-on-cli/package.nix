@@ -8,7 +8,7 @@ pkgs.stdenv.mkDerivation {
 
   src = pkgs.fetchurl {
     url = "https://github.com/runs-on/cli/releases/download/v${version}/roc_v${version}_linux_amd64";
-    hash = "sha256-CtQjXSszeegXZwZRqBIb8+ZJNo0VLTFOMVelKtUUgSY=";
+    hash = "sha256-5lxzlAA50pvqylN5vqaA3Ej0K46xWV08r+Xq2Kys5zk=";
   };
 
   dontUnpack = true;

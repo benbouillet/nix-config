@@ -35,6 +35,21 @@
     };
   };
 
+  services.authelia.instances."raclette".settings.identity_providers.oidc.authorization_policies.paperless =
+    {
+      default_policy = "deny";
+      rules = [
+        {
+          policy = "one_factor";
+          subject = "group:paperless-admins";
+        }
+        {
+          policy = "one_factor";
+          subject = "group:paperless";
+        }
+      ];
+    };
+
   virtualisation.oci-containers.containers = {
     "paperless" = {
       image = "ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517";
@@ -53,18 +68,24 @@
         PAPERLESS_DBENGINE = "postgresql";
         PAPERLESS_DBUSER = "paperless";
         PAPERLESS_URL = "https://paperless.${globals.domain}";
-        PAPERLESS_ADMIN_USER = "ben";
         PAPERLESS_ACCOUNT_ALLOW_SIGNUPS = "false";
+        PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
+        PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS = "true";
+        PAPERLESS_SOCIAL_AUTO_SIGNUP = "true";
+        PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP = "paperless-admins";
+        PAPERLESS_SOCIAL_ACCOUNT_SYNC_STAFF_GROUP = "paperless-admins";
+        PAPERLESS_DISABLE_REGULAR_LOGIN = "true";
+        PAPERLESS_REDIRECT_LOGIN_TO_SSO = "true";
         PAPERLESS_OCR_LANGUAGE = "fra+eng";
         PAPERLESS_AI_ENABLED = "true";
         PAPERLESS_AI_LLM_BACKEND = "openai-like";
-        PAPERLESS_AI_LLM_MODEL = "qwen3.8:27b";
-        PAPERLESS_AI_LLM_ENDPOINT = "https://ai.r4clette.com/v1";
-        PAPERLESS_AI_LLM_API_KEY = "foo";
+        PAPERLESS_AI_LLM_MODEL = "muse-glimmer:1.5-basalt";
+        PAPERLESS_AI_LLM_ENDPOINT = "https://litellm.r4clette.com/v1";
         PAPERLESS_AI_LLM_OUTPUT_LANGUAGE = "fra+eng";
-        # PAPERLESS_AI_LLM_EMBEDDING_BACKEND = "openai-like";
-        # PAPERLESS_AI_LLM_EMBEDDING_MODEL = "qwen3-embedding-4b";
-        # PAPERLESS_AI_LLM_EMBEDDING_ENDPOINT = "https://ai.r4clette.com/v1";
+        PAPERLESS_AI_LLM_EMBEDDING_BACKEND = "openai-like";
+        PAPERLESS_AI_LLM_EMBEDDING_MODEL = "embeddinggemma-2";
+        PAPERLESS_AI_LLM_EMBEDDING_ENDPOINT = "https://ai.r4clette.com/v1";
+        PAPERLESS_AI_LLM_EMBEDDING_CHUNK_SIZE = "1024";
       };
       environmentFiles = [ config.sops.secrets."services/paperless/env".path ];
       extraOptions = [

@@ -397,11 +397,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798105237,
-        "narHash": "sha256-nTJo9nJ1tkcpzz1TNawTsom3gHbQ4wcxjbVHtB+zVuk=",
+        "lastModified": 1798126806,
+        "narHash": "sha256-iCjquYOCiP8lwU+FayulIws9J7NgwBp4YbuhVMPYF1M=",
         "ref": "refs/heads/main",
-        "rev": "5625caaf044933d30fe214a5f984123511fe5530",
-        "revCount": 30,
+        "rev": "93a4c54110aa886dec7cbb466a198e9ea9193964",
+        "revCount": 32,
         "type": "git",
         "url": "ssh://git@github.com/benbouillet/nix-private.git"
       },

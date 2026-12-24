@@ -3,7 +3,7 @@ let
   version = "2026.12.2";
   src = pkgs.fetchurl {
     url = "https://github.com/betaflight/betaflight-configurator/releases/download/${version}/betaflight-${version}-amd64.AppImage";
-    hash = "sha256-oXd5EgEa4cg8Qt6u74w043zeAyUbMqS64z7VsvWjpe8=";
+    hash = "sha256-SgfZ1/JqXlvzC2OFoQ5qw6ahjQpvR7656olglovfWms=";
   };
   appimageContents = pkgs.appimageTools.extract {
     pname = "betaflight-configurator";

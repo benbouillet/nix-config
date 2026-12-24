@@ -51,6 +51,14 @@
     owner = globals.users.authelia.name;
     mode = "0400";
   };
+  sops.secrets."authelia/oidcClientSecretPaperless" = {
+    owner = globals.users.authelia.name;
+    mode = "0400";
+  };
+  sops.secrets."authelia/oidcClientSecretLitellm" = {
+    owner = globals.users.authelia.name;
+    mode = "0400";
+  };
   sops.secrets."authelia/usersDatabase" = {
     owner = globals.users.authelia.name;
     group = globals.groups.authentication.name;
@@ -107,6 +115,10 @@
 
         theme = "dark";
         default_2fa_method = "totp";
+
+        definitions.user_attributes.litellm_role = {
+          expression = "\"proxy_admin\"";
+        };
 
         session = {
           name = "authelia_session";
@@ -209,6 +221,13 @@
             ];
           };
           claims_policies.open-webui = { };
+          claims_policies.paperless = {
+            id_token = [ "groups" ];
+          };
+          claims_policies.litellm = {
+            custom_claims.litellm_role = { };
+          };
+          scopes.litellm-role.claims = [ "litellm_role" ];
           cors = {
             endpoints = [
               "authorization"
@@ -247,6 +266,7 @@
                   client_secret: {{ secret "${config.sops.secrets."authelia/oidcClientSecretImmich".path}" }}
                   public: false
                   authorization_policy: 'one_factor'
+                  consent_mode: 'implicit'
                   require_pkce: true
                   pkce_challenge_method: 'S256'
                   redirect_uris:
@@ -264,6 +284,7 @@
                   client_secret: {{ secret "${config.sops.secrets."authelia/oidcClientSecretMealie".path}" }}
                   public: false
                   authorization_policy: 'one_factor'
+                  consent_mode: 'implicit'
                   require_pkce: true
                   pkce_challenge_method: 'S256'
                   redirect_uris:
@@ -279,6 +300,7 @@
                   client_secret: {{ secret "${config.sops.secrets."authelia/oidcClientSecretGrafana".path}" }}
                   public: false
                   authorization_policy: 'one_factor'
+                  consent_mode: 'implicit'
                   require_pkce: true
                   pkce_challenge_method: 'S256'
                   redirect_uris:
@@ -297,11 +319,48 @@
                   public: false
                   authorization_policy: 'open-webui-bootstrap'
                   claims_policy: 'open-webui'
+                  consent_mode: 'implicit'
                   require_pkce: true
                   pkce_challenge_method: 'S256'
                   redirect_uris:
                     - 'https://chat.${globals.domain}/oauth/oidc/callback'
                   scopes: ['openid', 'email', 'profile', 'groups']
+                  response_types: ['code']
+                  grant_types: ['authorization_code']
+                  access_token_signed_response_alg: 'none'
+                  userinfo_signed_response_alg: 'none'
+                  token_endpoint_auth_method: 'client_secret_basic'
+                - client_id: 'paperless'
+                  client_name: 'Paperless'
+                  client_secret: {{ secret "${
+                    config.sops.secrets."authelia/oidcClientSecretPaperless".path
+                  }" }}
+                  public: false
+                  authorization_policy: 'paperless'
+                  claims_policy: 'paperless'
+                  consent_mode: 'implicit'
+                  require_pkce: true
+                  pkce_challenge_method: 'S256'
+                  redirect_uris:
+                    - 'https://paperless.${globals.domain}/accounts/oidc/authelia/login/callback/'
+                  scopes: ['openid', 'profile', 'email', 'groups']
+                  response_types: ['code']
+                  grant_types: ['authorization_code']
+                  access_token_signed_response_alg: 'none'
+                  userinfo_signed_response_alg: 'none'
+                  token_endpoint_auth_method: 'client_secret_basic'
+                - client_id: 'litellm'
+                  client_name: 'LiteLLM'
+                  client_secret: {{ secret "${config.sops.secrets."authelia/oidcClientSecretLitellm".path}" }}
+                  public: false
+                  authorization_policy: 'litellm'
+                  claims_policy: 'litellm'
+                  consent_mode: 'implicit'
+                  require_pkce: true
+                  pkce_challenge_method: 'S256'
+                  redirect_uris:
+                    - 'https://litellm.${globals.domain}/sso/callback'
+                  scopes: ['openid', 'email', 'profile', 'litellm-role']
                   response_types: ['code']
                   grant_types: ['authorization_code']
                   access_token_signed_response_alg: 'none'
