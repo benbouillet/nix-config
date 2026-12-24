@@ -20,7 +20,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.kokoro = {
-    image = "ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44";
+    image = "ghcr.io/remsky/kokoro-fastapi-cpu:v0.11.0@sha256:e4a6c05b7d751236a71c00d14d9345e27e0dcae599d28de557dd6a80d4c5cd49";
     ports = [ "127.0.0.1:18880:8880" ];
     volumes = [
       "${model}:/app/api/src/models/v1_0/kokoro-v1_0.pth:ro"
