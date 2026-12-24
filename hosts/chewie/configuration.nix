@@ -42,6 +42,7 @@ in
     ../../modules/nixos/services/containers/litellm.nix
     ../../modules/nixos/services/containers/open-webui.nix
     ../../modules/nixos/services/containers/excalidraw.nix
+    ../../modules/nixos/services/containers/homer.nix
   ];
 
   system.stateVersion = "24.05"; # DO NOT MODIFY

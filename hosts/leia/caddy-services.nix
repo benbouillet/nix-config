@@ -359,6 +359,17 @@ in
        reverse_proxy chewie.tailscale:${toString globals.ports.excalidraw}
     }
 
+    # From modules/nixos/services/containers/homer.nix
+
+    @homer host home.${globals.domain}
+    handle @homer {
+       forward_auth http://chewie.tailscale:${toString globals.ports.authelia} {
+         uri /api/authz/forward-auth
+         copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+       }
+       reverse_proxy chewie.tailscale:${toString globals.ports.homer}
+    }
+
     # From modules/nixos/services/authentication.nix
     @auth host auth.${globals.domain}
     handle @auth {
