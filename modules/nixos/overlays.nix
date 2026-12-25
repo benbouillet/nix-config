@@ -7,7 +7,7 @@
           src = prev.fetchFromGitHub {
             owner = "ggml-org";
             repo = "llama.cpp";
-            rev = "b13648";
+            rev = "b13711";
             hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
           };
           buildNumber = "13368";
