@@ -62,9 +62,13 @@ let
 
 in
 {
+  networking.firewall.interfaces."podman0".allowedTCPPorts = [
+    globals.ports.llama-swap
+  ];
+
   services.llama-swap = {
     enable = true;
-    listenAddress = globals.hosts.chewie.tailscale;
+    listenAddress = "0.0.0.0";
     port = globals.ports.llama-swap;
     settings = {
       healthCheckTimeout = 120;
@@ -190,7 +194,7 @@ in
             serve ${modelFiles."qwen38-27b-basalt"} \
             --alias qwen3.8:27b-basalt \
             --host 127.0.0.1 \
-            --allowed-host ai.${globals.domain} \
+            --allowed-host host.containers.internal \
             --port ''${PORT} \
             --health-loading 503 \
             --kv int8 \
@@ -210,7 +214,7 @@ in
             serve ${modelFiles."qwen4-35b-a3b-basalt"} \
             --alias qwen4:35b-a3b-basalt \
             --host 127.0.0.1 \
-            --allowed-host ai.${globals.domain} \
+            --allowed-host host.containers.internal \
             --port ''${PORT} \
             --health-loading 503 \
             --kv int8 \
@@ -231,7 +235,7 @@ in
             serve ${modelFiles."qwen38-flash-next-basalt"} \
             --alias qwen3.8:flash-next-basalt \
             --host 127.0.0.1 \
-            --allowed-host ai.${globals.domain} \
+            --allowed-host host.containers.internal \
             --port ''${PORT} \
             --health-loading 503 \
             --kv int8 \
@@ -252,7 +256,7 @@ in
             serve ${modelFiles."muse-glimmer-1.5-basalt"} \
             --alias muse-glimmer:1.5-basalt \
             --host 127.0.0.1 \
-            --allowed-host ai.${globals.domain} \
+            --allowed-host host.containers.internal \
             --port ''${PORT} \
             --health-loading 503 \
             --kv int8 \

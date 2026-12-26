@@ -36,7 +36,7 @@ let
       - model_name: qwen3.8:27b
         litellm_params:
           model: openai/qwen3.8:27b
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 128000
@@ -54,7 +54,7 @@ let
       - model_name: qwen4:35b-a3b-basalt
         litellm_params:
           model: openai/qwen4:35b-a3b-basalt
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 262144
@@ -64,7 +64,7 @@ let
       - model_name: qwen3.8:flash-next-basalt
         litellm_params:
           model: openai/qwen3.8:flash-next-basalt
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 262144
@@ -74,7 +74,7 @@ let
       - model_name: muse-glimmer:1.5-basalt
         litellm_params:
           model: openai/muse-glimmer:1.5-basalt
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 262144
@@ -83,7 +83,7 @@ let
       - model_name: gemma4-26b-instruct
         litellm_params:
           model: openai/gemma4-26b-instruct
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 128000
@@ -91,7 +91,7 @@ let
       - model_name: embeddinggemma-2
         litellm_params:
           model: openai/embeddinggemma-2
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           mode: embedding
@@ -101,7 +101,7 @@ let
         litellm_params:
           model: openai/cohere-transcribe-2.0
           response_format: json
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           mode: audio_transcription
@@ -109,7 +109,7 @@ let
       - model_name: pocket-tts
         litellm_params:
           model: openai/pocket-tts
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           mode: audio_speech
@@ -173,6 +173,7 @@ in
       environmentFiles = [ config.sops.secrets."services/litellm/env".path ];
       extraOptions = [
         "--memory=2g"
+        "--add-host=host.containers.internal:host-gateway"
       ];
       cmd = [
         "--config"
