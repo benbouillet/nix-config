@@ -14,10 +14,8 @@ let
       engines:
         keep_only:
           - duckduckgo
-          - brave
-          - brave.images
-          - brave.videos
-          - brave.news
+          - duckduckgo images
+          - duckduckgo news
           - wikipedia
           - wikidata
 
@@ -52,16 +50,6 @@ let
       - name: duckduckgo
         timeout: 3.0
         display_error_messages: false
-      - name: brave
-        disabled: false
-        timeout: 4.0
-        display_error_messages: false
-      - name: brave.images
-        timeout: 3.5
-      - name: brave.videos
-        timeout: 3.5
-      - name: brave.news
-        timeout: 3.5
   '';
 in
 {
