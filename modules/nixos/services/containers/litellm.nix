@@ -9,6 +9,8 @@ let
   litellmConfig = pkgs.writeText "litellm-config.yaml" ''
     general_settings:
       disable_env_credential_login: true
+      disable_password_login_when_sso_enabled: true
+      auto_redirect_ui_login_to_sso: true
       store_model_in_db: false
       store_prompts_in_spend_logs: true
       user_api_key_cache_ttl: 300
