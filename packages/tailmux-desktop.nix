@@ -19,7 +19,7 @@ let
     makeWrapper
     ;
 
-  version = "2.1.3";
+  version = "2.2.0";
   pnpm = pnpm_10;
   tailmux = import ./tailmux.nix { inherit pkgs; };
   src = fetchFromGitHub {
