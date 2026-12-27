@@ -45,7 +45,7 @@ let
       - model_name: qwen3.8:27b-basalt
         litellm_params:
           model: openai/qwen3.8:27b-basalt
-          api_base: https://ai.${globals.domain}/v1
+          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
           api_key: foo
         model_info:
           max_input_tokens: 98304
