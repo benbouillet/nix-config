@@ -12,6 +12,8 @@
     };
 
     history = {
+      size = 20000;
+      ignoreDups = false;
       save = 100000;
       append = true;
       expireDuplicatesFirst = true;
