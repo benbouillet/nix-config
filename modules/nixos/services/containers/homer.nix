@@ -58,15 +58,9 @@ let
       - name: "Search"
         icon: "fas fa-search"
         items:
-          - name: "Vane"
-            icon: "fas fa-search"
-            url: "https://vane.${globals.domain}"
-          - name: "SearXNG"
-            icon: "fas fa-search-plus"
-            url: "https://search.${globals.domain}"
           - name: "Degoog"
             icon: "fas fa-shield-alt"
-            url: "https://degoog.${globals.domain}"
+            url: "https://search.${globals.domain}"
 
       - name: "Tools"
         icon: "fas fa-tools"

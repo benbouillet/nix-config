@@ -234,11 +234,6 @@ in
           type = "local";
           command = [ "mcp-nixos" ];
         };
-        searxng = {
-          disabled = true;
-          type = "remote";
-          url = "https://search.r4clette.com/mcp";
-        };
         playwright = {
           disabled = true;
           type = "local";

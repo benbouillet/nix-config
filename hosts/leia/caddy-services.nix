@@ -174,42 +174,18 @@ in
 
     # From modules/nixos/services/containers/search.nix
 
-    @searxng_mcp {
+    @search_mcp {
       host search.${globals.domain}
       path /mcp*
     }
-    handle @searxng_mcp {
-      reverse_proxy chewie.tailscale:${toString globals.ports.searxng-mcp}
-    }
-
-    @searxng host search.${globals.domain}
-    handle @searxng {
-      reverse_proxy chewie.tailscale:${toString globals.ports.searxng}
-    }
-
-    @degoog_mcp {
-      host degoog.${globals.domain}
-      path /mcp*
-    }
-    handle @degoog_mcp {
+    handle @search_mcp {
       reverse_proxy chewie.tailscale:${toString globals.ports.degoog-mcp}
     }
 
-    @degoog host degoog.${globals.domain}
-    handle @degoog {
+    @search host search.${globals.domain}
+    handle @search {
       reverse_proxy chewie.tailscale:${toString globals.ports.degoog}
     }
-
-     # From modules/nixos/services/containers/vane.nix
-
-     @vane host vane.${globals.domain}
-     handle @vane {
-       forward_auth http://chewie.tailscale:${toString globals.ports.authelia} {
-         uri /api/authz/forward-auth
-         copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
-       }
-       reverse_proxy chewie.tailscale:${toString globals.ports.vane}
-     }
 
      # From modules/nixos/services/containers/linkding.nix
 
