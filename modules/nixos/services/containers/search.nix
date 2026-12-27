@@ -14,8 +14,9 @@ let
       engines:
         keep_only:
           - duckduckgo
-          - duckduckgo images
-          - duckduckgo news
+          - brave.images
+          - brave.videos
+          - brave.news
           - wikipedia
           - wikidata
 
@@ -50,6 +51,12 @@ let
       - name: duckduckgo
         timeout: 3.0
         display_error_messages: false
+      - name: brave.images
+        timeout: 3.5
+      - name: brave.videos
+        timeout: 3.5
+      - name: brave.news
+        timeout: 3.5
   '';
 in
 {
