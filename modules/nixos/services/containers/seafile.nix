@@ -132,7 +132,7 @@
       };
     };
     seafile-notification-server = {
-      image = "docker.io/seafileltd/notification-server:14.0.12@sha256:1ee24c9b76d97a4a2d766676add22699377f63cddb1a3f0a532ec13b1699a265";
+      image = "docker.io/seafileltd/notification-server:14.0.13@sha256:cbfa9247f32c31bc0cd97a86b1a9704849ed0cc9791a6d245e2865a0427f3c2d";
       autoStart = true;
       volumes = [
         "${globals.zfs.data.seafile.mountPoint}:/shared/seafile"
