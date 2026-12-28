@@ -81,7 +81,7 @@
 
   virtualisation.oci-containers.containers = {
     seafile = {
-      image = "docker.io/seafileltd/seafile-mc:14.0.12@sha256:5d3d6609812ea2341a133507e4ab05227eb0f453aff3a4a2e3ff34ae50d90e24";
+      image = "docker.io/seafileltd/seafile-mc:14.0.13@sha256:e27e596fd638897c7f3006904c5f5eb9ccee55375b361e90aa66c533df44296f";
       autoStart = true;
       volumes = [
         "${globals.zfs.data.seafile.mountPoint}:/shared/seafile"
