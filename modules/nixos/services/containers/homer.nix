@@ -84,7 +84,7 @@ in
   # file below, so no impermanence entry is needed.
   virtualisation.oci-containers.containers = {
     "homer" = {
-      image = "docker.io/b4bz/homer:v26.12.3@sha256:8dfb24308e962e3fd0321d971103651263210ee591c85945bc05a9c755f65e92";
+      image = "docker.io/b4bz/homer:v26.12.4@sha256:9564a2e0a37048213bb7bd12af79c41a4f9d7f9704ba54af3aa1f2eafb780bf7";
       ports = [
         "${globals.hosts.chewie.tailscale}:${toString globals.ports.homer}:8080"
       ];
