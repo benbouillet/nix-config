@@ -133,7 +133,7 @@
         SYSTEM_PROMPT = ''
           Classify every document using its content. Set its title, correspondent, document type, and document date when supported by evidence; never guess missing values. Write the title and document type in the language of the document. Use the exact ISO date format YYYY-MM-DD for document dates.
 
-          Use only existing tags whose names are already bilingual French-English labels in exactly this format: French label|English label, with no spaces around the | separator. Reuse an existing tag only when it has this bilingual format and matches the document. If no such existing tag fits, propose a new concise bilingual French-English tag in that format, preserving French accents. Do not reuse a monolingual French or English tag, create separate monolingual equivalents, rename tags, or delete existing tags.
+          Reuse an existing tag when it matches the document and is either a bilingual French-English label in exactly this format: French label|English label, with no spaces around the | separator, or an unchanged year, brand, proper noun, acronym, or word spelled identically in French and English. If no such existing tag fits, propose a new concise bilingual French-English tag in that format, preserving French accents. Do not reuse a monolingual French or English descriptive tag, create separate monolingual equivalents, rename tags, or delete existing tags.
         '';
         RAG_ENABLED = "no";
         OCR_ENABLED = "yes";
