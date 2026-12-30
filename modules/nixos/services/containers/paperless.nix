@@ -53,6 +53,7 @@
   virtualisation.oci-containers.containers = {
     "paperless" = {
       image = "ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517";
+      networks = [ "podman" ];
       ports = [
         "${globals.hosts.chewie.tailscale}:${toString globals.ports.paperless}:8000"
       ];
@@ -80,11 +81,11 @@
         PAPERLESS_AI_ENABLED = "true";
         PAPERLESS_AI_LLM_BACKEND = "openai-like";
         PAPERLESS_AI_LLM_MODEL = "muse-glimmer:1.5-basalt";
-        PAPERLESS_AI_LLM_ENDPOINT = "https://litellm.r4clette.com/v1";
+        PAPERLESS_AI_LLM_ENDPOINT = "http://litellm:4000/v1";
         PAPERLESS_AI_LLM_OUTPUT_LANGUAGE = "fra+eng";
         PAPERLESS_AI_LLM_EMBEDDING_BACKEND = "openai-like";
         PAPERLESS_AI_LLM_EMBEDDING_MODEL = "embeddinggemma-2";
-        PAPERLESS_AI_LLM_EMBEDDING_ENDPOINT = "https://ai.r4clette.com/v1";
+        PAPERLESS_AI_LLM_EMBEDDING_ENDPOINT = "http://litellm:4000/v1";
         PAPERLESS_AI_LLM_EMBEDDING_CHUNK_SIZE = "1024";
       };
       environmentFiles = [ config.sops.secrets."services/paperless/env".path ];
@@ -100,10 +101,12 @@
     after = [
       "postgresql.service"
       "redis-raclette.service"
+      "podman-litellm.service"
     ];
     requires = [
       "postgresql.service"
       "redis-raclette.service"
+      "podman-litellm.service"
     ];
   };
 

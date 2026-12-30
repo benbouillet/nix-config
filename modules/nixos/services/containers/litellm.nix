@@ -145,6 +145,7 @@ in
   virtualisation.oci-containers.containers = {
     "litellm" = {
       image = "docker.litellm.ai/berriai/litellm:1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31";
+      networks = [ "podman" ];
       ports = [
         "${globals.hosts.chewie.tailscale}:${toString globals.ports.litellm}:4000"
       ];
