@@ -349,6 +349,22 @@
                   access_token_signed_response_alg: 'none'
                   userinfo_signed_response_alg: 'none'
                   token_endpoint_auth_method: 'client_secret_basic'
+                - client_id: 'paperless-ai'
+                  client_name: 'Paperless-AI'
+                  client_secret: ""
+                  public: true
+                  authorization_policy: 'paperless'
+                  claims_policy: 'paperless'
+                  require_pkce: true
+                  pkce_challenge_method: 'S256'
+                  redirect_uris:
+                    - 'https://paperless-ai.${globals.domain}/api/auth/oidc/callback'
+                  scopes: ['openid', 'profile', 'email', 'groups']
+                  response_types: ['code']
+                  grant_types: ['authorization_code']
+                  access_token_signed_response_alg: 'none'
+                  userinfo_signed_response_alg: 'none'
+                  token_endpoint_auth_method: 'none'
                 - client_id: 'litellm'
                   client_name: 'LiteLLM'
                   client_secret: {{ secret "${config.sops.secrets."authelia/oidcClientSecretLitellm".path}" }}

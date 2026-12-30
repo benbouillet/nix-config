@@ -141,6 +141,11 @@ in
       reverse_proxy chewie.tailscale:${toString globals.ports.paperless}
     }
 
+    @paperless_ai host paperless-ai.${globals.domain}
+    handle @paperless_ai {
+      reverse_proxy chewie.tailscale:${toString globals.ports.paperless-ai}
+    }
+
     # From modules/nixos/services/containers/seafile.nix
 
     @seafile host seafile.${globals.domain}
