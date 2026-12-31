@@ -47,6 +47,7 @@ in
   sops.secrets."ai/sunday_litellm_api_key" = { };
   sops.secrets."ai/sunday_n8n_api_key" = { };
   sops.secrets."ai/sunday_linear_api_key" = { };
+  sops.secrets."ai/paperless_ai_mcp_api_key" = { };
   sops.secrets."litellm/opencode-api-key" = { };
 
   sops.templates."opencode/auth.json" = {
@@ -71,6 +72,9 @@ in
   home.sessionVariables.N8N_API_KEY = "$(cat ${config.sops.secrets."ai/sunday_n8n_api_key".path})";
   home.sessionVariables.LINEAR_API_KEY = "$(cat ${
     config.sops.secrets."ai/sunday_linear_api_key".path
+  })";
+  home.sessionVariables.PAPERLESS_API_KEY = "$(cat ${
+    config.sops.secrets."ai/paperless_ai_mcp_api_key".path
   })";
 
   home.packages = [
@@ -238,6 +242,15 @@ in
           disabled = true;
           type = "local";
           command = [ (lib.getExe pkgs.playwright-mcp) ];
+        };
+        paperless-ai = {
+          disabled = true;
+          type = "remote";
+          url = "https://paperless-ai.r4clette.com/mcp";
+          oauth = false;
+          headers = {
+            Authorization = "Bearer {env:PAPERLESS_API_KEY}";
+          };
         };
       };
 
