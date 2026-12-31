@@ -97,7 +97,7 @@
     };
 
     "paperless-ai" = {
-      image = "ghcr.io/clusterzx/paperless-ai:4.13.2@sha256:db38d1e123eb9d7996f22314ea61cb0361405113ce6be7e0702cb960d06b08eb";
+      image = "ghcr.io/clusterzx/paperless-ai:4.13.3@sha256:1c3b3a6199c39038b507b336a6e338d9fe491670cf6cc286a5281a1d59f05a12";
       networks = [ "podman" ];
       ports = [
         "${globals.hosts.chewie.tailscale}:${toString globals.ports.paperless-ai}:3000"
