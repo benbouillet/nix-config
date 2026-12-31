@@ -47,6 +47,9 @@
       WEBUI_AUTH_COOKIE_SAME_SITE = "lax";
 
       ENABLE_PERSISTENT_CONFIG = "false";
+      DEFAULT_INTERFACE_SETTINGS = builtins.toJSON {
+        system = "Use an Artifact only when the answer is complex, interactive, or visual (e.g. a diagram, simulation, calculator, or reusable HTML/JS app), or when I explicitly ask for an artifact, preview, or app. Otherwise answer in plain Markdown — do not create an Artifact for simple explanations, short code snippets, lists, or routine Q&A.";
+      };
       ENABLE_OAUTH_PERSISTENT_CONFIG = "false";
       ENABLE_OAUTH = "true";
       ENABLE_OAUTH_SIGNUP = "true";
@@ -134,7 +137,7 @@
       OFFLINE_MODE = "false";
       ENABLE_RUNTIMES = "false";
       ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS = "false";
-      ENABLE_PLUGINS = "false";
+      ENABLE_PLUGINS = "true";
       ENABLE_APPS = "false";
       ENABLE_TETHER = "false";
       ENABLE_AUTOMATIONS = "false";
@@ -145,7 +148,7 @@
       ENABLE_LOCAL_WEB_FETCH = "false";
       ENABLE_CODE_EXECUTION = "false";
       ENABLE_CODE_INTERPRETER = "false";
-      ENABLE_TOOL_SERVERS = "false";
+      ENABLE_TOOL_SERVERS = "true";
       ENABLE_TOOLS = "false";
       ENABLE_FUNCTIONS = "false";
       USER_PERMISSIONS_WORKSPACE_TOOLS_ACCESS = "false";

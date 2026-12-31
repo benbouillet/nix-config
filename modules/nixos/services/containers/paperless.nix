@@ -135,7 +135,9 @@
 
           Reuse an existing tag when it matches the document and is either a bilingual French-English label in exactly this format: French label|English label, with no spaces around the | separator, or an unchanged year, brand, proper noun, acronym, or word spelled identically in French and English. If no such existing tag fits, propose a new concise bilingual French-English tag in that format, preserving French accents. Do not reuse a monolingual French or English descriptive tag, create separate monolingual equivalents, rename tags, or delete existing tags.
         '';
-        RAG_ENABLED = "no";
+        RAG_ENABLED = "yes";
+        RAG_EMBEDDING_PROVIDER = "custom";
+        RAG_EMBEDDING_MODEL = "embeddinggemma-2";
         OCR_ENABLED = "yes";
         OCR_MODE = "manual";
         OCR_WRITE_BACK = "no";

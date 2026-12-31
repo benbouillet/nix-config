@@ -109,7 +109,7 @@ let
       - model_name: pocket-tts
         litellm_params:
           model: openai/pocket-tts
-          api_base: http://host.containers.internal:${toString globals.ports.llama-swap}/v1
+          api_base: http://host.containers.internal:18881/v1
           api_key: foo
         model_info:
           mode: audio_speech
